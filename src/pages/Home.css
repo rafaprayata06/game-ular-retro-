@@ -1,313 +1,261 @@
-/* background utama */
-.container{
-    width:100%;
-    height:100vh;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:#07002d;
-
-    overflow:hidden;
+/* Container Utama */
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #07002d;
+    overflow: hidden;
 }
 
-/* body hp */
-.game-card{
-    position:relative;
-
-    width:320px;
-    height:650px;
-
-    border-radius:35px;
-    border:2px solid #00e5ff;
-
-    overflow:hidden;
-
-    background:
-    linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px),
-    #07122e;
-
-    background-size:20px 20px;
-
-    box-shadow:
-    0 0 15px #00e5ff,
-    0 0 30px #00e5ff;
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-
-    padding-top:40px;
+/* Memperbaiki struktur Home agar Full Screen pas dengan rasio HP */
+.phone-home {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #07122e;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: env(safe-area-inset-top, 40px) 24px env(safe-area-inset-bottom, 40px) 24px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-/* glow pink */
-.pink-glow{
-    position:absolute;
-
-    width:180px;
-    height:180px;
-
-    background:#ff008c;
-
-    border-radius:50%;
-
-    filter:blur(80px);
-
-    right:-40px;
-    bottom:-40px;
-
-    opacity:0.7;
+/* Latar Glow */
+.pink-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #ff00a6;
+    filter: blur(100px);
+    border-radius: 50%;
+    top: -50px;
+    left: -50px;
+    opacity: 0.4;
+    z-index: 0;
 }
 
-/* title */
-.title{
-    font-size:58px;
-
-    color:#39ff14;
-
-    font-weight:900;
-
-    letter-spacing:4px;
-
-    text-shadow:
-    0 0 10px #39ff14,
-    0 0 20px #39ff14,
-    0 0 40px #39ff14;
-
-    animation:float 3s ease-in-out infinite;
+.brand-section {
+    text-align: center;
+    margin-top: 20px;
+    z-index: 2;
 }
 
-/* subtitle */
-.subtitle{
-    color:#00e5ff;
-
-    font-size:12px;
-
-    letter-spacing:4px;
-
-    margin-top:-10px;
-
-    text-shadow:0 0 10px #00e5ff;
+/* ANIMASI MENGAMBANG TULISAN UTAMA (Floating Effect) */
+.title.animated-float {
+    font-size: 48px;
+    color: #39ff14;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px #39ff14, 0 0 25px #39ff14;
+    animation: floatTitle 3s ease-in-out infinite;
 }
 
-/* score */
-.score{
-    margin-top:20px;
-
-    color:#ff00a6;
-
-    font-size:12px;
-
-    text-shadow:0 0 10px #ff00a6;
+.subtitle {
+    font-size: 12px;
+    color: #ff00a6;
+    margin: 5px 0 15px 0;
+    letter-spacing: 6px;
+    text-shadow: 0 0 8px #ff00a6;
+    font-weight: bold;
 }
 
-/* snake */
-.snake-container{
-    margin-top:160px;
-
-    display:flex;
-    align-items:center;
-
-    gap:8px;
+.score {
+    color: #00e5ff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #00e5ff;
 }
 
-/* snake body */
-.snake-part{
-    width:20px;
-    height:20px;
-
-    border-radius:50%;
-
-    border:2px solid #39ff14;
-
-    box-shadow:
-    0 0 10px #39ff14,
-    0 0 20px #39ff14;
-
-    animation:snakeGlow 2s infinite alternate;
+/* DIFFICULTY SELECTION */
+.difficulty-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
 }
 
-/* apple */
-.apple{
-    width:20px;
-    height:20px;
-
-    border-radius:50%;
-
-    border:2px solid #ff008c;
-
-    box-shadow:
-    0 0 10px #ff008c,
-    0 0 20px #ff008c;
-
-    margin-left:5px;
-
-    animation:appleGlow 1s infinite alternate;
+.diff-title {
+    font-size: 11px;
+    color: #ffea00;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 6px #ffea00;
+    font-weight: bold;
 }
 
-/* tap text */
-.tap-text{
-    margin-top:20px;
-
-    color:#00e5ff;
-
-    letter-spacing:3px;
-
-    font-size:12px;
-
-    animation:fadeText 1.5s infinite;
-
-    text-shadow:0 0 10px #00e5ff;
+.diff-options {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
 }
 
-/* tombol play */
-.play-btn{
-    margin-top:110px;
-
-    width:250px;
-    height:55px;
-
-    border-radius:18px;
-    border:2px solid #39ff14;
-
-    background:transparent;
-
-    color:#39ff14;
-
-    font-size:18px;
-    font-weight:bold;
-
-    letter-spacing:3px;
-
-    box-shadow:
-    0 0 10px #39ff14,
-    0 0 20px #39ff14;
-
-    cursor:pointer;
-
-    transition:0.3s;
+.diff-btn {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid rgba(0, 229, 255, 0.15);
+    background: rgba(7, 18, 46, 0.7);
+    border-radius: 16px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
 }
 
-/* hover */
-.play-btn:hover{
-    transform:scale(1.05);
+.diff-btn.easy { color: #39ff14; border-color: rgba(57, 255, 20, 0.2); }
+.diff-btn.normal { color: #00e5ff; border-color: rgba(0, 229, 255, 0.2); }
+.diff-btn.hard { color: #ff008c; border-color: rgba(255, 0, 140, 0.2); }
+
+.diff-btn.easy.active { background: #39ff14; color: #07002d; box-shadow: 0 0 15px #39ff14; border-color: #39ff14; }
+.diff-btn.normal.active { background: #00e5ff; color: #07002d; box-shadow: 0 0 15px #00e5ff; border-color: #00e5ff; }
+.diff-btn.hard.active { background: #ff008c; color: #07002d; box-shadow: 0 0 15px #ff008c; border-color: #ff008c; }
+
+.action-section {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    z-index: 2;
 }
 
-/* best */
-.best-score{
-    margin-top:15px;
-
-    color:#00e5ff;
-
-    font-size:12px;
-
-    text-shadow:0 0 10px #00e5ff;
+/* ANIMASI BERKEDIP NEON PULSING */
+.tap-start-text {
+    font-size: 11px;
+    color: #ffea00;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-shadow: 0 0 6px #ffea00;
+    animation: neonPulse 1.4s infinite alternate;
 }
 
-/* particles */
-.particle{
-    position:absolute;
-
-    width:5px;
-    height:5px;
-
-    border-radius:50%;
-
-    background:#00e5ff;
-
-    box-shadow:0 0 10px #00e5ff;
-
-    animation:particleMove 4s infinite alternate;
+.play-btn {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    border: 2px solid #ffea00;
+    border-radius: 24px;
+    color: #ffea00;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #ffea00;
+    transition: 0.15s;
 }
 
-.p1{
-    top:140px;
-    left:40px;
+.play-btn:active {
+    transform: scale(0.96);
 }
 
-.p2{
-    top:200px;
-    right:60px;
-
-    background:#ff00a6;
+.best-score {
+    margin-top: 15px;
+    color: #00e5ff;
+    font-size: 12px;
+    text-shadow: 0 0 10px #00e5ff;
 }
 
-.p3{
-    bottom:180px;
-    left:90px;
+/* POPUP OVERLAY SYSTEM */
+.popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 0, 24, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99;
+    backdrop-filter: blur(4px);
 }
 
-.p4{
-    bottom:250px;
-    right:70px;
+.popup-box {
+    width: 85%;
+    background: #07122e;
+    border: 2px solid #ff008c;
+    border-radius: 20px;
+    padding: 22px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 140, 0.4);
 }
 
-/* animasi title */
-@keyframes float{
-
-    0%{
-        transform:translateY(0px);
-    }
-
-    50%{
-        transform:translateY(-10px);
-    }
-
-    100%{
-        transform:translateY(0px);
-    }
+.popup-box h3 {
+    margin: 0 0 12px 0;
+    color: #ff008c;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #ff008c;
 }
 
-/* glow snake */
-@keyframes snakeGlow{
-
-    from{
-        opacity:0.5;
-    }
-
-    to{
-        opacity:1;
-    }
+.popup-box p {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
 }
 
-/* glow apple */
-@keyframes appleGlow{
-
-    from{
-        transform:scale(1);
-    }
-
-    to{
-        transform:scale(1.2);
-    }
+.popup-actions {
+    display: flex;
+    gap: 10px;
 }
 
-/* fade tap */
-@keyframes fadeText{
-
-    0%{
-        opacity:0.2;
-    }
-
-    50%{
-        opacity:1;
-    }
-
-    100%{
-        opacity:0.2;
-    }
+.popup-btn-close {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: 1.5px solid #00e5ff;
+    color: #00e5ff;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-/* particle */
-@keyframes particleMove{
+.popup-btn-reset {
+    flex: 1;
+    padding: 10px;
+    background: #ff008c;
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 8px #ff008c;
+}
 
-    from{
-        transform:translateY(0px);
-    }
+/* ANIMASI GERAKAN PARTIKEL (Ornamen Biar Rame Rapi) */
+.particle { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
 
-    to{
-        transform:translateY(-20px);
-    }
+.animated-particle-1 { top: 15%; left: 10%; animation: orbit1 6s linear infinite; }
+.animated-particle-2 { top: 25%; right: 12%; background: #ff00a6; box-shadow: 0 0 8px #ff00a6; animation: orbit2 7s linear infinite; }
+.animated-particle-3 { bottom: 32%; left: 8%; animation: orbit2 5s linear infinite; }
+.animated-particle-4 { bottom: 18%; right: 15%; background: #ffea00; box-shadow: 0 0 8px #ffea00; animation: orbit1 8s linear infinite; }
+
+/* KEYFRAMES CORE ANIMATION */
+@keyframes floatTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes neonPulse {
+    from { opacity: 0.3; text-shadow: 0 0 2px #ffea00; }
+    to { opacity: 1; text-shadow: 0 0 10px #ffea00, 0 0 18px #ffea00; }
+}
+
+@keyframes orbit1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(15px, -15px) scale(1.3); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes orbit2 {
+    0% { transform: translate(0, 0) scale(1.2); }
+    50% { transform: translate(-20px, 15px) scale(0.8); }
+    100% { transform: translate(0, 0) scale(1.2); }
 }
